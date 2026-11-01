@@ -13,6 +13,18 @@ for employee data, assignments, fleet (bike) management, and payroll.
 - `scripts/deploy_full.sql` — single ordered deploy script generated from
   everything below, ready to run against a fresh instance
 
+## New: Payroll + WPS and the Rider HRMS web app
+
+- **Payroll engine** (`hr_payroll_pkg`): monthly runs per company, salary structures,
+  proration, charge/loan recovery with a 50% cap, holds, approval, posting, and **WPS SIF file**
+  generation. Install with `db/payroll/install_payroll.sql`.
+- **REST API** (`hrms_api_pkg` + `db/ords/hrms_api_ords.sql`): token login with the APEX
+  credentials, with permission and company checks inside every call.
+- **Web app** (`web/`): a mobile-friendly UI for Home, People and Payroll. Run `npm run dev`
+  to try it on sample data without a database.
+
+Details: `docs/payroll-and-web-app.md` and `web/README.md`.
+
 ## Modules observed in the schema
 
 - **HR / Employee Profile** (`HR_EMPLOYEES`, `HR_EMP_DOCS`) — employee master data,
@@ -82,6 +94,9 @@ db/views/               20 views
 db/sequences/           3 sequences
 db/packages/            21 packages — <name>.pks (spec) + <name>.pkb (body)
 db/functions/           2 standalone functions
+db/payroll/            Payroll module installer + seed data
+db/ords/                ORDS REST module for the web app
+web/                    Rider HRMS web front-end (React + Vite)
 integration/            External integrations (bank/payment disbursement, SMS/notify), if any
 docs/                   Architecture & data model notes, new-instance-setup.md
 scripts/                deploy_full.sql — single ordered deploy script (structure only, no data)

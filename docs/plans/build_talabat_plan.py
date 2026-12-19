@@ -233,6 +233,43 @@ def plan_sheet(p):
     return S
 for p in PLANS: plan_sheet(p)
 
+
+# ---------------- Net Additions ----------------
+N=wb.create_sheet("Net Additions",1)
+title(N,"Net Addition Plan 2027 - net new active riders per month","Net addition = month-end active riders minus prior month-end (after replacing leavers). Positive = fleet growth. Linked to each plan tab.")
+row=4
+for p in PLANS:
+    s=f"'{p['sheet']}'"
+    N.cell(row,1,p["name"]).font=f(bold=True,size=12,color="FF5A00"); row+=1
+    hdr(N,row,["City"]+MONTHS+["Total net add 2027","Dec-27 riders"]); hr=row; row+=1
+    first=row
+    for i in range(5):
+        N.cell(row,1,f"=Assumptions!A{4+i}").font=GREEN
+        for j in range(12):
+            cl=L(3+j); pl=L(2+j)
+            N.cell(row,2+j,f"={s}!{cl}{21+i}-{s}!{pl}{21+i}")
+        N.cell(row,14,f"=SUM(B{row}:M{row})"); N.cell(row,15,f"={s}!N{21+i}")
+        boxrow(N,row,1,15,NUM); N.cell(row,1).font=GREEN; row+=1
+    N.cell(row,1,"Total net additions")
+    for c in range(2,16): N.cell(row,c,f"=SUM({L(c)}{first}:{L(c)}{row-1})")
+    boxrow(N,row,1,15,NUM,BOLD,TOT); tot=row; row+=1
+    N.cell(row,1,"Cumulative net additions")
+    for j in range(12):
+        N.cell(row,2+j,f"=B{tot}" if j==0 else f"={L(1+j)}{row}+{L(2+j)}{tot}")
+    boxrow(N,row,1,15,NUM); row+=1
+    N.cell(row,1,"Month-end active riders")
+    for j in range(12): N.cell(row,2+j,f"={s}!{L(3+j)}26")
+    boxrow(N,row,1,15,NUM,BOLD); row+=1
+    N.cell(row,1,"Gross hires needed (incl. replacing leavers)")
+    for j in range(12): N.cell(row,2+j,f"={s}!{L(3+j)}36")
+    N.cell(row,14,f"=SUM(B{row}:M{row})")
+    boxrow(N,row,1,15,NUM); N.cell(row,1).font=f(italic=True)
+    for c in range(1,16): N.cell(row,c).font=f(italic=True,color="595959")
+    row+=3
+N.column_dimensions["A"].width=40
+for c in range(2,14): N.column_dimensions[L(c)].width=9
+N.column_dimensions["N"].width=12; N.column_dimensions["O"].width=11
+N.freeze_panes="B4"
 # ---------------- Comparison ----------------
 title(C,"Talabat Rider Expansion 2027 - Plan Options","From 347 active riders to 500 by 2027 | Dubai, Sharjah, Abu Dhabi, Al Ain + RAK launch | Prepared Dec-2026")
 names=[p["name"] for p in PLANS]; sh=[f"'{p['sheet']}'" for p in PLANS]

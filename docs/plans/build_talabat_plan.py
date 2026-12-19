@@ -80,7 +80,7 @@ for i,(k,v,fmt,n) in enumerate(params):
 A.column_dimensions["A"].width=30; A.column_dimensions["B"].width=20; A.column_dimensions["C"].width=60
 
 # ---------------- Trend ----------------
-title(T,"Talabat Rider Trend - actuals from monthly payroll","Source: Al Najah payroll files 'PL- MM/YYYY', tab Combined Salary_Details. Active = Talabat rider with pickups or drops > 0 in the month.")
+title(T,"Talabat Rider Trend - actuals from monthly payroll","Source: Al Najah payroll files 'PL- MM/YYYY', tab Combined Salary_Details. Active = Talabat rider with pickups or drops > 0 in the month. Joined/left and drops available from May-26 only.")
 hdr(T,4,["Month","Dubai","Sharjah","Abu Dhabi","Al Ain","Total active","Rostered (on payroll)","Total drops","Riders joined","Riders left","Attrition % (left / prior active)","Drops per active rider","Net change"])
 r0=5
 for i,d in enumerate(TREND):
@@ -106,10 +106,11 @@ A["B13"]=f"=ROUND('Trend 2026'!K{avg},3)"
 k=avg+2
 T.cell(k,1,"Key findings").font=BOLD
 first,last=TREND[0],TREND[-1]
-ft=[f"- Active Talabat riders moved from {sum(first[c] for c in ['Dubai','Sharjah','AbuDhabi','AlAin'])} ({first['m']}) to {sum(last[c] for c in ['Dubai','Sharjah','AbuDhabi','AlAin'])} ({last['m']}): net growth has been slow (see Net change average).",
-    "- Abu Dhabi and Sharjah are the growth cities; Dubai has reduced since mid-2026; Al Ain flat at ~15-25.",
-    "- Monthly drops rose strongly (productivity per rider up), so demand supports a larger fleet.",
-    "- Attrition is high (riders leaving every month), so gross hiring must be ~3-4x the net growth. Retention is the biggest lever for reaching 500.",
+ft=["- Active Talabat riders roughly doubled in 13 months: 181 (Oct-25) to 362 (Nov-26), about +14 net per month. Plan A needs about +13 per month, so it is in line with the trend.",
+    "- Apr-26: many riders were re-tagged from Dubai to Sharjah and Abu Dhabi (city labelling change in payroll), so city-level jumps around Apr-Jun partly reflect re-tagging rather than real moves.",
+    "- Since Jun-26 the total has been flat (338-362) while drops kept rising, so the network can absorb more riders.",
+"- Abu Dhabi and Sharjah are the growth cities; Dubai has reduced since mid-2026; Al Ain flat at ~15-25.",
+        "- Attrition is high (riders leaving every month), so gross hiring must be ~3-4x the net growth. Retention is the biggest lever for reaching 500.",
     "- RAK: no riders yet in any payroll month."]
 for i,t in enumerate(ft): T.cell(k+1+i,1,t)
 T.column_dimensions["A"].width=14

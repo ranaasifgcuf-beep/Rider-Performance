@@ -1,7 +1,156 @@
-[{"m":"2026-05","Dubai":235,"Sharjah":51,"AbuDhabi":48,"AlAin":0,"rostered":389,"drops":94183,"new":null,"left":null},
- {"m":"2026-06","Dubai":144,"Sharjah":93,"AbuDhabi":82,"AlAin":22,"rostered":407,"drops":101402,"new":35,"left":28},
- {"m":"2026-07","Dubai":169,"Sharjah":94,"AbuDhabi":76,"AlAin":20,"rostered":425,"drops":101762,"new":54,"left":34},
- {"m":"2026-08","Dubai":125,"Sharjah":104,"AbuDhabi":101,"AlAin":15,"rostered":437,"drops":102936,"new":27,"left":43},
- {"m":"2026-09","Dubai":110,"Sharjah":103,"AbuDhabi":110,"AlAin":15,"rostered":439,"drops":109954,"new":26,"left":33},
- {"m":"2026-10","Dubai":114,"Sharjah":99,"AbuDhabi":114,"AlAin":20,"rostered":445,"drops":122079,"new":30,"left":21},
- {"m":"2026-11","Dubai":122,"Sharjah":101,"AbuDhabi":122,"AlAin":17,"rostered":455,"drops":130154,"new":53,"left":38}]
+[
+ {
+  "m": "2025-10",
+  "Dubai": 103,
+  "Sharjah": 36,
+  "AbuDhabi": 42,
+  "AlAin": 0,
+  "rostered": 208,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2025-11",
+  "Dubai": 102,
+  "Sharjah": 31,
+  "AbuDhabi": 34,
+  "AlAin": 0,
+  "rostered": 186,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2025-12",
+  "Dubai": 100,
+  "Sharjah": 29,
+  "AbuDhabi": 32,
+  "AlAin": 0,
+  "rostered": 191,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-01",
+  "Dubai": 116,
+  "Sharjah": 28,
+  "AbuDhabi": 32,
+  "AlAin": 0,
+  "rostered": 210,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-02",
+  "Dubai": 135,
+  "Sharjah": 23,
+  "AbuDhabi": 28,
+  "AlAin": 0,
+  "rostered": 221,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-03",
+  "Dubai": 161,
+  "Sharjah": 22,
+  "AbuDhabi": 25,
+  "AlAin": 0,
+  "rostered": 245,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-04",
+  "Dubai": 117,
+  "Sharjah": 76,
+  "AbuDhabi": 76,
+  "AlAin": 0,
+  "rostered": 307,
+  "drops": null,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-05",
+  "Dubai": 235,
+  "Sharjah": 51,
+  "AbuDhabi": 48,
+  "AlAin": 0,
+  "rostered": 389,
+  "drops": 94183,
+  "new": null,
+  "left": null
+ },
+ {
+  "m": "2026-06",
+  "Dubai": 144,
+  "Sharjah": 93,
+  "AbuDhabi": 82,
+  "AlAin": 22,
+  "rostered": 407,
+  "drops": 101402,
+  "new": 35,
+  "left": 28
+ },
+ {
+  "m": "2026-07",
+  "Dubai": 169,
+  "Sharjah": 94,
+  "AbuDhabi": 76,
+  "AlAin": 20,
+  "rostered": 425,
+  "drops": 101762,
+  "new": 54,
+  "left": 34
+ },
+ {
+  "m": "2026-08",
+  "Dubai": 125,
+  "Sharjah": 104,
+  "AbuDhabi": 101,
+  "AlAin": 15,
+  "rostered": 437,
+  "drops": 102936,
+  "new": 27,
+  "left": 43
+ },
+ {
+  "m": "2026-09",
+  "Dubai": 110,
+  "Sharjah": 103,
+  "AbuDhabi": 110,
+  "AlAin": 15,
+  "rostered": 439,
+  "drops": 109954,
+  "new": 26,
+  "left": 33
+ },
+ {
+  "m": "2026-10",
+  "Dubai": 114,
+  "Sharjah": 99,
+  "AbuDhabi": 114,
+  "AlAin": 20,
+  "rostered": 445,
+  "drops": 122079,
+  "new": 30,
+  "left": 21
+ },
+ {
+  "m": "2026-11",
+  "Dubai": 122,
+  "Sharjah": 101,
+  "AbuDhabi": 122,
+  "AlAin": 17,
+  "rostered": 455,
+  "drops": 130154,
+  "new": 53,
+  "left": 38
+ }
+]

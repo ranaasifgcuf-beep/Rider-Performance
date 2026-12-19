@@ -28,9 +28,7 @@ for i,(city,cur,adds) in enumerate(plan):
     S.cell(r,14,f"=SUM(B{r}:M{r})")
 S["A10"]="Total net growth"
 for c in range(2,15): S.cell(10,c,f"=SUM({L(c)}5:{L(c)}9)")
-S["A11"]="Total riders at month-end"
-for j in range(12): S.cell(11,2+j,(f"={BASE}+B10" if j==0 else f"={L(1+j)}11+{L(2+j)}10"))
-for r in range(5,12):
+for r in range(5,11):
     for c in range(1,15):
         x=S.cell(r,c); x.border=BOX; x.font=f(bold=(r>=10))
         if c>1: x.number_format=NUM; x.alignment=Alignment(horizontal="center")

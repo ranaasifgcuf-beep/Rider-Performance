@@ -270,6 +270,40 @@ N.column_dimensions["A"].width=40
 for c in range(2,14): N.column_dimensions[L(c)].width=9
 N.column_dimensions["N"].width=12; N.column_dimensions["O"].width=11
 N.freeze_panes="B4"
+
+# ---------------- Simple Net Growth Plan ----------------
+from openpyxl.worksheet.datavalidation import DataValidation
+G=wb.create_sheet("Net Growth Plan",0)
+G["A1"]="Talabat Net Growth Plan 2027"; G["A1"].font=f(bold=True,size=14,color="FF5A00")
+G["A2"]="Net new active riders per city per month"; G["A2"].font=f(italic=True,color="595959")
+G["A3"]="Plan shown (choose A / B / C / D):"; G["A3"].font=BOLD
+G["C3"]="A"; G["C3"].font=f(bold=True,color="0000FF"); G["C3"].fill=YEL; G["C3"].alignment=Alignment(horizontal="center"); G["C3"].border=BOX
+dv=DataValidation(type="list",formula1='"A,B,C,D"',allow_blank=False); G.add_data_validation(dv); dv.add("C3")
+G["D3"]='=CHOOSE(MATCH(C3,{"A","B","C","D"},0),"'+'","'.join(p["name"] for p in PLANS)+'")'; G["D3"].font=f(italic=True)
+shs=[f"'{p['sheet']}'" for p in PLANS]
+hdr(G,5,["City","Current"]+MONTHS+["Total 2027","Dec-27 riders"])
+for i in range(5):
+    r=6+i; pr=21+i
+    G.cell(r,1,f"=Assumptions!A{4+i}")
+    G.cell(r,2,f"=Assumptions!B{4+i}")
+    for j in range(12):
+        cl=L(3+j); pl=L(2+j)
+        G.cell(r,3+j,"=CHOOSE(MATCH($C$3,{\"A\",\"B\",\"C\",\"D\"},0),"+",".join(f"{s}!{cl}{pr}-{s}!{pl}{pr}" for s in shs)+")")
+    G.cell(r,15,f"=SUM(C{r}:N{r})"); G.cell(r,16,f"=B{r}+O{r}")
+    boxrow(G,r,1,16,NUM)
+G["A11"]="Total net growth"
+for c in range(2,17): G.cell(11,c,f"=SUM({L(c)}6:{L(c)}10)")
+boxrow(G,11,1,16,NUM,BOLD,TOT)
+G["A12"]="Total riders at month-end"
+G["B12"]="=B11"
+for j in range(12): G.cell(12,3+j,f"={L(2+j)}12+{L(3+j)}11")
+boxrow(G,12,1,16,NUM,BOLD)
+G["A14"]="Net growth = additional active riders vs previous month (leavers already replaced). Plan details: see the other tabs."
+G["A14"].font=f(italic=True,color="595959",size=9)
+G.column_dimensions["A"].width=24; G.column_dimensions["B"].width=10
+for c in range(3,15): G.column_dimensions[L(c)].width=8
+G.column_dimensions["O"].width=11; G.column_dimensions["P"].width=12
+G.row_dimensions[5].height=30
 # ---------------- Comparison ----------------
 title(C,"Talabat Rider Expansion 2027 - Plan Options","From 347 active riders to 500 by 2027 | Dubai, Sharjah, Abu Dhabi, Al Ain + RAK launch | Prepared Dec-2026")
 names=[p["name"] for p in PLANS]; sh=[f"'{p['sheet']}'" for p in PLANS]
